@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>필기장</title>
+<meta name="claude:search" content="A handwriting notebook for a stylus tablet, in Korean. Open an exam PDF or a photo of a problem, write on it with a pressure pen, slip blank working pages between the problems, draw lines, circles, axes and parabolas, and export the result as a PDF. White paper on a grey-green desk with a black and red toolbar. Similar to Flexcil, Noteshelf or GoodNotes.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<main id="home">
+  <header><h1>필기장</h1><p id="cloud1" role="status"></p><button id="install" hidden>앱으로 설치</button><button id="backup">백업·옮기기</button></header>
+  <div class="start">
+    <button id="newFile" class="big main"><i data-i="import"></i><b>시험지 불러오기</b><span>PDF나 문제 사진</span></button>
+    <button id="newBlank" class="big"><i data-i="addpage"></i><b>빈 노트</b><span>모눈종이로 시작</span></button>
+  </div>
+  <div id="list"></div>
+</main>
+
+<main id="edit" hidden>
+  <div id="bar">
+    <div class="grp">
+      <button id="back" aria-label="목록으로"><i data-i="back"></i></button>
+      <button id="title" title="이름 바꾸기"></button>
+      <span id="cloud2" role="status"></span>
+    </div>
+    <div class="grp tools" id="tools" role="toolbar" aria-label="필기 도구"></div>
+    <div class="grp end">
+      <button id="undo" aria-label="실행취소"><i data-i="undo"></i></button>
+      <button id="redo" aria-label="다시 실행"><i data-i="redo"></i></button>
+      <button id="insert" aria-label="풀이 페이지·파일 넣기"><i data-i="addpage"></i></button>
+      <button id="panelBtn" aria-label="페이지 목록"><i data-i="pages"></i></button>
+      <button id="export" aria-label="PDF로 내보내기"><i data-i="export"></i></button>
+      <button id="more" aria-label="설정"><i data-i="more"></i></button>
+    </div>
+  </div>
+  <div id="opts"></div>
+  <div id="stage"><canvas id="base"></canvas><canvas id="live"></canvas><div id="gaps"></div><div id="stat"><span id="count"></span><button id="zoom"></button><button id="lock"></button></div><canvas id="wprev" aria-hidden="true"></canvas><div id="ztip" aria-hidden="true"></div>
+    <aside id="panel" hidden><div id="thumbs"></div></aside>
+  </div>
+</main>
+
+<input type="file" id="pick" accept="application/pdf,.pdf,image/*" multiple hidden>
+<input type="file" id="pickBack" accept=".zip,application/zip" hidden>
+<dialog id="dlg"><form method="dialog"></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body></html>

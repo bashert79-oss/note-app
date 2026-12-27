@@ -1,0 +1,37 @@
+// 설치형 앱: 파일을 모두 받아 두어 인터넷 없이도 열리게 한다. build.py 가 아래 두 줄을 채운다.
+const V = '710fdc46b9f8', FILES = {
+ "index.html": "da9c83af9219364ac4caa369b72747a41d0a64822688f6b3497c7c05cb74d7ce",
+ "style.css": "0d7f45e2ce6b6c3e3ed8917f3f08364f151da4891ad40a18b4ebf27ecaeef723",
+ "app.js": "908e46df4506c71a849913b77c9533413251db4b27dc1d0e121ff5326ac98597",
+ "ink.js": "6dc93b40d28f865ef7be7393eef59468be110ed845bfd9c723656a892f89c68d",
+ "store.js": "6b32d2f44acb04566a22a2a2070476ae42ef9438310395c913c34dda0a2fdb4b",
+ "pdfio.js": "9d7db41ea31b87b309698fb0ce01eec38d9bcaeaa5ab31c87cb7c891689c7fee",
+ "backup.js": "a6ebb7adfc60b847341ea1e7eda957e5c90387d333ccba2ba2871e3b9498fba3",
+ "vendor/pdf-lib.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
+ "vendor/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
+ "vendor/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
+ "vendor/pdfdata.json": "3a58a5c460fafbeec793cc5d0306e7079f5cbf44b86a423f48553fb62aa6dddb",
+ "manifest.webmanifest": "4b304d146be095daef08b95e0f593fbbb80c2a1eabc03dbfcfa2871601211d3c",
+ "icon-192.png": "1c58625d839f90800e9b97cb157d1f9c8c20af5d21b337ba0c5a5a65d5a08c81",
+ "icon-512.png": "820ca16748950c7079b2e9cc0d8dccb629bc0ec5530f62852341a8547ab60424",
+ "icon-mask.png": "2021a001fa1acc0a04771d156f349826fdcdcd81b3a3fffe314a2b9aef6c0635"
+};
+const NAME = 'pilgi-' + V;
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const c = await caches.open(NAME);
+  await Promise.all(Object.entries(FILES).map(async ([f, hash]) => {
+    const r = await fetch(new Request(f, { cache: 'reload' })); if (!r.ok) throw Error(f + ' ' + r.status);
+    const h = await crypto.subtle.digest('SHA-256', await r.clone().arrayBuffer()), x = [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (x !== hash) throw Error(f + ' 이 아직 새 버전이 아님'); // 올리는 도중이면 다음에 다시 받는다
+    await c.put(f, r);
+  }));
+})()));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith('pilgi-') && k !== NAME) await caches.delete(k);
+  await self.clients.claim();
+})()));
+self.addEventListener('message', e => { if (e.data === 'go') self.skipWaiting(); });
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith((async () => { const c = await caches.open(NAME); return await c.match(e.request.mode === 'navigate' ? 'index.html' : e.request, { ignoreSearch: true }) || fetch(e.request); })());
+});
