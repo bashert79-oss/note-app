@@ -28,23 +28,23 @@ async function unzip(blob) { // 이름 → { blob, crc }
 async function part(m, name) { const e = m.get(name); if (!e || e.blob.size !== e.len) throw Error(BAD); const u = new Uint8Array(await e.blob.arrayBuffer()); if (crc(u) !== e.crc) throw Error(BAD); return u; }
 
 export async function make(step) { // { blob, notes, lost: 빠진 파일이 있는 노트 이름 }
-  const docs = await S.all('docs'), list = [], notes = [], lost = new Set, seen = new Set; let i = 0;
+  const docs = await S.all('docs'), list = [], notes = [], lost = new Set, seen = new Set; let i = 0, pic = false; // pic: 풀이에 붙인 그림이 있으면 예전 앱이 그림을 빠뜨리고 읽지 않게 v 를 2로
   for (const d of docs) {
-    step?.(++i, docs.length); const inks = await S.whole(d), ink = {}; for (const p of d.pages) ink[p.id] = await S.enc(inks.get(p.id).s);
+    step?.(++i, docs.length); const inks = await S.whole(d), ink = {}; for (const p of d.pages) { const s = inks.get(p.id).s; pic ||= s.some(q => q.t === 'pic'); ink[p.id] = await S.enc(s); }
     for (const f of Object.keys(d.files)) if (!seen.has(f)) { seen.add(f); try { list.push(['files/' + f, await S.file(d, f)]); } catch (e) { console.warn(e); lost.add(d.name); } }
     const files = Object.fromEntries(Object.entries(d.files).map(([k, f]) => [k, { type: f.type, name: f.name }]));
     notes.push({ id: d.id, name: d.name, pages: d.pages, files, gone: d.gone || [], thumb: d.thumb || '', u: d.u, ink });
   }
-  return { blob: await zip([['notes.json', new Blob([JSON.stringify({ app: 'pilgi', v: 1, at: Date.now(), notes })])], ...list]), notes: notes.length, lost: [...lost] };
+  return { blob: await zip([['notes.json', new Blob([JSON.stringify({ app: 'pilgi', v: pic ? 2 : 1, at: Date.now(), notes })])], ...list]), notes: notes.length, lost: [...lost] };
 }
 export async function load(blob, uid, step) { // { added, copied, same }
-  const m = await unzip(blob); let z; try { z = JSON.parse(new TextDecoder().decode(await part(m, 'notes.json'))); } catch { throw Error(BAD); } if (z?.app !== 'pilgi' || !Array.isArray(z.notes)) throw Error(BAD); if (z.v > 1) throw Error(NEW);
+  const m = await unzip(blob); let z; try { z = JSON.parse(new TextDecoder().decode(await part(m, 'notes.json'))); } catch { throw Error(BAD); } if (z?.app !== 'pilgi' || !Array.isArray(z.notes)) throw Error(BAD); if (z.v > 2) throw Error(NEW);
   const r = { added: 0, copied: 0, same: 0 }; let i = 0;
   for (const n of z.notes) {
     step?.(++i, z.notes.length); const old = await S.get('docs', n.id); if (old && old.u === n.u) { r.same++; continue; }
     // 이미 있는 노트와 내용이 다르면 덮어쓰지 않고 사본으로 넣는다
     const id = new Map, to = k => { if (!old) return k; if (!id.has(k)) id.set(k, uid()); return id.get(k); }, doc = to(n.id), inks = [];
-    for (const p of n.pages) inks.push({ id: to(p.id), doc, s: await S.dec(n.ink[p.id]), u: n.u, dirty: true });
+    for (const p of n.pages) inks.push({ id: to(p.id), doc, s: (await S.dec(n.ink[p.id])).map(s => s.t === 'pic' ? { ...s, f: to(s.f) } : s), u: n.u, dirty: true });
     for (const [f, q] of Object.entries(n.files)) if (m.has('files/' + f)) await S.put('files', { id: to(f), blob: new Blob([await part(m, 'files/' + f)], { type: q.type }) });
     await S.adopt({ id: doc, name: n.name + (old ? ' (백업)' : ''), pages: n.pages.map(p => ({ ...p, id: to(p.id), ...(p.f ? { f: to(p.f) } : {}) })), files: Object.fromEntries(Object.entries(n.files).map(([k, f]) => [to(k), f])), gone: n.gone.map(to), thumb: n.thumb, u: n.u, dirty: true }, inks);
     old ? r.copied++ : r.added++;

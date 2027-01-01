@@ -18,6 +18,8 @@ export function forget() { for (const p of docs.values()) p.then(d => d.destroy(
 const pdfOf = (doc, f) => { if (!docs.has(f)) { const p = file(doc, f).then(openPdf); p.catch(() => docs.delete(f)); docs.set(f, p); } return docs.get(f); };
 const imgOf = (doc, f) => { if (!imgs.has(f)) { const p = file(doc, f).then(b => createImageBitmap(b)); p.catch(() => imgs.delete(f)); imgs.set(f, p); } return imgs.get(f); };
 
+export const picture = async (doc, f) => createImageBitmap(await file(doc, f));
+
 export function paper(ctx, pg) {
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, pg.w, pg.h);
   const k = pg.paper; if (!k || k === 'plain') return;
@@ -94,6 +96,7 @@ export async function exportPdf(doc, pages, inkOf, tick) {
         const [x, y, w, h] = pg.box; page.drawImage(pics.get(pg.f), { x, y: pg.h - y - h, width: w, height: h });
       }
     }
+    const embed = async f => { if (!pics.has(f)) { const a = await (await file(doc, f)).arrayBuffer(); pics.set(f, await (new Uint8Array(a)[0] === 0x89 ? out.embedPng(a) : out.embedJpg(a))); } return pics.get(f); };
     const ink = inkOf(pg.id); if (!ink.length) continue;
     const fr = page.node.newFontDictionary('Tr', R.ref), fi = page.node.newFontDictionary('Ti', I.ref), gs = page.node.newExtGState('Hl', out.context.obj({ Type: 'ExtGState', BM: 'Multiply', CA: .38 }));
     const ops = [O('q'), O('cm', ...m.map(v => P.PDFNumber.of(+v.toFixed(6)))), O('re', N(0), N(0), N(pg.w), N(pg.h)), O('W'), O('n'), O('J', N(1)), O('j', N(1))];
@@ -107,6 +110,7 @@ export async function exportPdf(doc, pages, inkOf, tick) {
     }
     let laid = false;
     for (const s of [...ink].sort((a, b) => rank(a) - rank(b))) {
+      if (s.t === 'pic') { ops.push(O('q'), O('cm', N(s.W), N(0), N(0), N(-s.H), N(s.x), N(s.y + s.H)), O('Do', page.node.newXObject('Pic', (await embed(s.f)).ref)), O('Q')); continue; }
       if (rank(s) > 0 && !laid) { laid = true; ops.push(...cpOps); } if (rank(s) === 1) continue;
       const { runs, texts } = parts(s); ops.push(O('q')); if (s.t === 'hl') ops.push(O('gs', gs));
       for (const r of runs) {

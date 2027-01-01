@@ -1,12 +1,12 @@
 // 설치형 앱: 파일을 모두 받아 두어 인터넷 없이도 열리게 한다. build.py 가 아래 두 줄을 채운다.
-const V = 'f3661352ed29', FILES = {
+const V = 'b05b9ffd3595', FILES = {
  "index.html": "d753aee5d38bbaa463b6710dac7a8d198fc01e4c99b53fa45211fccf5b591fad",
  "style.css": "20e7d1cad81e9834ea80c04d9253a9a06f92d75541b650922d27f92e92a40a35",
- "app.js": "b2f3a6b51aec9ba6f995b02389679a02b5ad4097d99faeff66d88fae307921f2",
- "ink.js": "7235dc55e688ae375fb019aa109ac222d0575bfe12ca6f5bdf493b4935462d9d",
+ "app.js": "97df1de29e15a3a74f2d3bf8758ace2a5ad6686ab0201af268c5afcd835d5b4d",
+ "ink.js": "e171066666a5eb9d3b314693c6dcc9b3224e17bbb6fdab7045669a71493e6600",
  "store.js": "6b32d2f44acb04566a22a2a2070476ae42ef9438310395c913c34dda0a2fdb4b",
- "pdfio.js": "9d7db41ea31b87b309698fb0ce01eec38d9bcaeaa5ab31c87cb7c891689c7fee",
- "backup.js": "a6ebb7adfc60b847341ea1e7eda957e5c90387d333ccba2ba2871e3b9498fba3",
+ "pdfio.js": "3949fea2002e3b0f8704a8889a411c14770823c469ec7d62ef2a5e2c4d06b0b3",
+ "backup.js": "4908fcec54321ba9bf75f09536757ae3cff6e603aa3c5d5de13caba608376f2b",
  "vendor/pdf-lib.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
  "vendor/pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
  "vendor/pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",

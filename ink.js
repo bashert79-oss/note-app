@@ -89,7 +89,7 @@ function pattern(ctx, color, lv, lead) { // lead: 연필. 결이 곱고 글씨�
   for (let i = 0; i < N * N; i++) { im.data.set(rgb, i * 4); im.data[i * 4 + 3] = 255 * (lo + hi * Math.max(0, Math.min(1, (cover - grain[i]) / .22 + .5))); }
   x.putImageData(im, 0, 0); const p = ctx.createPattern(c, 'repeat'); p.setTransform(new DOMMatrix().scale(lead ? .3 : .48)); pats.set(key, p); return p;
 }
-export const rank = s => s.t === 'hl' ? 0 : s.n > 1 ? 1 : 2; // 형광펜, 색연필·연필, 나머지 순으로 쌓는다
+export const rank = s => s.t === 'pic' ? -1 : s.t === 'hl' ? 0 : s.n > 1 ? 1 : 2; // 그림은 맨 아래, 그 위에 형광펜, 색연필·연필, 나머지 순으로 쌓는다
 
 /* 필압(p의 세 번째 값)과 속도 v(px/ms)를 만년필 굵기 비율로 바꾼다. px: 화면 1px의 쪽 길이 */
 export function nib(p, v, px, done) {
@@ -142,7 +142,10 @@ function penRuns(s) {
   return runs;
 }
 
+/* 그림 { t:'pic', f:파일, x, y, W, H, w:0 }: 필기와 같은 목록에 두고, 파일은 노트의 files 에 있다. pics: 파일 → 펼친 그림 */
+export const pics = new Map;
 export function draw(ctx, s) {
+  if (s.t === 'pic') { const im = pics.get(s.f); if (im) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, s.x, s.y, s.W, s.H); } else { ctx.fillStyle = '#e9ecea'; ctx.fillRect(s.x, s.y, s.W, s.H); } return; }
   const { runs, texts } = parts(s);
   ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = ctx.fillStyle = s.c;
   ctx.globalAlpha = s.t === 'hl' ? .38 : 1;
@@ -162,6 +165,7 @@ export function draw(ctx, s) {
 const flat = s => memo(s, 'flat', () => s.p ? [chunk(s.p)] : parts(s).runs.filter(r => !r.c).map(r => r.ops.map(o => [o[1], o[2]])));
 const chunk = p => { const o = []; for (let i = 0; i < p.length; i += 3) o.push([p[i], p[i + 1]]); return o; };
 export const bbox = s => memo(s, 'box', () => {
+  if (s.t === 'pic') return [s.x, s.y, s.x + s.W, s.y + s.H];
   let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
   for (const l of s.t === 'fn' ? parts(s).runs.map(r => r.ops.map(o => [o[1], o[2]])) : flat(s)) for (const [x, y] of l) { if (x < a) a = x; if (y < b) b = y; if (x > c) c = x; if (y > d) d = y; }
   const m = s.w + (s.t === 'axes' ? 16 : s.t === 'line' ? 6 : 1); return [a - m, b - m, c + m, d + m];
@@ -170,7 +174,7 @@ export const boxOf = list => list.reduce((r, s) => { const b = bbox(s); return r
 export const meet = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 const segD = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], q = dx * dx + dy * dy, t = q ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / q)) : 0; return dist(x, y, a[0] + t * dx, a[1] + t * dy); };
 export function hit(s, x, y, r) {
-  const b = bbox(s); if (x < b[0] - r || y < b[1] - r || x > b[2] + r || y > b[3] + r) return false;
+  const b = bbox(s); if (x < b[0] - r || y < b[1] - r || x > b[2] + r || y > b[3] + r) return false; if (s.t === 'pic') return true;
   const R = r + s.w / 2;
   return flat(s).some(l => l.length === 1 ? dist(x, y, l[0][0], l[0][1]) <= R : l.some((p, i) => i && segD(x, y, l[i - 1], p) <= R));
 }
@@ -184,7 +188,8 @@ export function touch(s, q) {
 export function eraseAt(list, x, y, r, whole) {
   let out = null;
   list.forEach((s, i) => {
-    if (!hit(s, x, y, r)) { out?.push(s); return; }
+    if (s.t === 'pic' || !hit(s, x, y, r)) { // 그림 위의 필기를 지워도 그림은 남는다
+      out?.push(s); return; }
     out ??= list.slice(0, i);
     if (!whole && s.p) for (const p of cut(s.p, x, y, r + s.w * .3)) out.push({ ...s, id: uid(), p: [...p], ...(s.d === 1 ? { dp: (s.dp || 0) + (p.at0 || 0) } : {}) });
   });
@@ -249,6 +254,7 @@ export function move(s, dx, dy, k = 1, ox = 0, oy = 0) {
   if (s.t === 'plot') q.q = s.q.map(l => l.map(p => [X(p[0]), Y(p[1])]));
   if (s.a && s.t === 'line') { q.a = [X(s.a[0]), Y(s.a[1])]; q.b = [X(s.b[0]), Y(s.b[1])]; }
   if ('x' in s) { q.x = X(s.x); q.y = Y(s.y); }
+  if (s.t === 'pic') { q.W *= k; q.H *= k; }
   if (s.t === 'ell') { q.rx *= k; q.ry *= k; }
   if (s.t === 'axes') for (const n of 'lrubg') q[n] *= k;
   if (s.t === 'para') { q.a = s.a / k; q.r = s.r.map(r => r.map(v => v * k)); }
