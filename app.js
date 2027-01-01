@@ -8,7 +8,7 @@ const IC = {
   back: 'M15 5l-7 7 7 7', undo: 'M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6', redo: 'M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6',
   addpage: 'M13 3H6v18h7M13 3l5 5v3M13 3v5h5M17 14v7M13.5 17.5h7', pages: 'M4 4h7v7H4zM4 14h7v6H4zM14 6h6M14 9h6M14 16h6M14 19h4', grid: 'M5.5 4h4A1.5 1.5 0 0 1 11 5.5v4A1.5 1.5 0 0 1 9.5 11h-4A1.5 1.5 0 0 1 4 9.5v-4A1.5 1.5 0 0 1 5.5 4zM14.5 4h4A1.5 1.5 0 0 1 20 5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 13 9.5v-4A1.5 1.5 0 0 1 14.5 4zM5.5 13h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 9.5 20h-4A1.5 1.5 0 0 1 4 18.5v-4A1.5 1.5 0 0 1 5.5 13zM14.5 13h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 14.5 13z', export: 'M12 15V3M8 7l4-4 4 4M5 12v8h14v-8', import: 'M12 3v12M8 11l4 4 4-4M5 14v6h14v-6',
   more: 'M5 7h14M5 12h14M5 17h14', unlock: 'M6 11h12v9H6zM9 11V7a3.500 3.500 0 0 1 6.800-1.200', lock: 'M6 11h12v9H6zM8.500 11V7.500a3.500 3.500 0 0 1 7 0V11M12 14.500v2', arrow: 'M3 12h17M14 6l6 6-6 6', dots: 'M12 5v.01M12 12v.01M12 19v.01', up: 'M6 14l6-6 6 6', down: 'M6 10l6 6 6-6', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
-  lead: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4M5 15l4 4', pen: 'M12 21l-5-9 3-9h4l3 9zM12 21v-8M12 13a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z', pencil: 'M15 3l4 4-9.500 9.500L4 18l1.500-5.500zM12.500 5.500l4 4M5.500 12.500l4 4M12 21c1.500-3 3 0 4.500-1.500S19 18 20.500 19', hl: 'M8 14l-3 3v3h5l2-2M8 14l8-10 5 4-9 10zM14 20h6', erase: 'M9 19L4 14 14 4l7 7-8 8zM9 9l7 7M9 19h11', box: 'M4 8V4h4M11 4h2M16 4h4v4M20 11v2M20 16v4h-4M13 20h-2M8 20H4v-4M4 13v-2', sel: 'M12 5c5 0 8 2 8 5s-3 5-8 5-8-2-8-5 3-5 8-5zM8 14c-2 1-2 4 0 4s2 3 0 3',
+  lead: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4M5 15l4 4', pen: 'M12 21l-5-9 3-9h4l3 9zM12 21v-8M12 13a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z', pencil: 'M15 3l4 4-9.500 9.500L4 18l1.500-5.500zM12.500 5.500l4 4M5.500 12.500l4 4M12 21c1.500-3 3 0 4.500-1.500S19 18 20.500 19', hl: 'M8 14l-3 3v3h5l2-2M8 14l8-10 5 4-9 10zM14 20h6', erase: 'M9 19L4 14 14 4l7 7-8 8zM9 9l7 7M9 19h11', cap: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M6.500 16.500l4-6 3 4 1.500-2 2.500 4zM15.500 8.500h.01', box: 'M4 8V4h4M11 4h2M16 4h4v4M20 11v2M20 16v4h-4M13 20h-2M8 20H4v-4M4 13v-2', sel: 'M12 5c5 0 8 2 8 5s-3 5-8 5-8-2-8-5 3-5 8-5zM8 14c-2 1-2 4 0 4s2 3 0 3',
   line: 'M5 19L19 5M4 20h.01M20 4h.01', ell: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 12h.01', axes: 'M12 21V3M9 6l3-3 3 3M3 13h18M18 10l3 3-3 3', para: 'M5 4c2 20 12 20 14 0', poly: 'M4 20C8-6 15 30 20 4', fn: 'M3 12c3-11 6-11 9 0s6 11 9 0', auto: 'M4 17c3-9 5 3 8-4M14 19L20 7M17 3v3M15.500 4.500h3',
 };
 const icon = n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('class', 'i'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', IC[n]); s.append(p); return s; };
@@ -18,7 +18,7 @@ document.querySelectorAll('[data-i]').forEach(e => e.append(icon(e.dataset.i)));
 const COL = ['#1b1d1f', '#d1202b', '#1f56c4', '#177a45', '#e07b00'], HLC = ['#ffd400', '#5fe07a', '#ff8fc0', '#6cc8ff'];
 const LEAD = ['#26282c', '#54585f', '#868b93', '#b8323c', '#2f5aa8'], LEADN = ['진한 연필', '보통 연필', '연한 연필', '빨강', '파랑'];
 const CP = ['#3b3b3e', '#d6453d', '#ee8a2e', '#e9bd1f', '#4f9e4f', '#3b8fd0', '#3a55b4', '#8a55b0', '#e07ba4', '#8b5a35'], CPN = ['검정', '빨강', '주황', '노랑', '초록', '하늘', '파랑', '보라', '분홍', '갈색'];
-const cfg = { tool: 'pen', pencil: { c: CP[1], w: 2.8 }, lead: { c: LEAD[0], w: 1.5 }, pen: { c: COL[0], w: 1.2 }, hl: { c: HLC[0], w: 13 }, erase: { mode: 'part', r: 10 }, shape: { c: COL[0], w: 1.2, d: 0 }, ell: 0, axes: { grid: true, num: true }, para: 0, poly: 'c2', fn: 'exp', asym: true, mine: {}, recent: [], backup: 0, box: 0, lock: 0, auto: false, steady: 1, finger: false, fast: false };
+const cfg = { tool: 'pen', pencil: { c: CP[1], w: 2.8 }, lead: { c: LEAD[0], w: 1.5 }, pen: { c: COL[0], w: 1.2 }, hl: { c: HLC[0], w: 13 }, erase: { mode: 'part', r: 10 }, shape: { c: COL[0], w: 1.2, d: 0 }, ell: 0, axes: { grid: true, num: true }, para: 0, poly: 'c2', fn: 'exp', asym: true, mine: {}, recent: [], backup: 0, box: 0, capInk: false, lock: 0, auto: false, steady: 1, finger: false, fast: false };
 try { const o = JSON.parse(localStorage.getItem('pilgi') || '{}'); for (const k in o) if (k in cfg) cfg[k] = o[k]; if (cfg.tool === 'fount') cfg.tool = 'lead'; } catch {}
 cfg.shape.dl ??= 6.8; cfg.shape.dg ??= 3.2; for (const k of ['pen', 'lead', 'pencil']) { cfg[k].dl ??= k === 'pencil' ? 6 : 3.4; cfg[k].dg ??= k === 'pencil' ? 3 : 2; }
 const saveCfg = () => { try { localStorage.setItem('pilgi', JSON.stringify(cfg)); } catch {} };
@@ -69,10 +69,10 @@ const newDoc = (name, pages) => ({ id: uid(), name, pages, files: {}, gone: [], 
 const today = () => { const d = new Date; return `${d.getMonth() + 1}월 ${d.getDate()}일 풀이`; };
 let picking = null;
 $('pick').oncancel = () => { picking = null; };
-function pick(f) { picking = f; $('pick').value = ''; $('pick').click(); }
+function pick(f, accept = 'application/pdf,.pdf,image/*') { picking = f; $('pick').accept = accept; $('pick').value = ''; $('pick').click(); }
 async function bring(fs) {
   toast('불러오는 중…', 0);
-  try { const r = await F.take(fs, uid); for (const f of r.files) await S.put('files', { id: f.id, blob: f.blob }); await picking(r, fs); toast(`${r.pages.length}쪽을 불러왔어요`); S.persist(); } catch (e) { oops(e); } picking = null;
+  try { const r = await F.take(fs, uid); for (const f of r.files) await S.put('files', { id: f.id, blob: f.blob }); const m = await picking(r, fs); toast(m || `${r.pages.length}쪽을 불러왔어요`, m ? 4500 : 2600); S.persist(); } catch (e) { oops(e); } picking = null;
 }
 $('pick').onchange = () => { const fs = [...$('pick').files]; if (fs.length) return bring(fs); };
 const addFiles = (d, r) => { for (const f of r.files) d.files[f.id] = { type: f.type, name: f.name }; };
@@ -132,14 +132,14 @@ let low = new Map, sharp = new Map, undoS = [], redoS = [], sel = null, cur = nu
 async function open(id, view) {
   const d = await S.get('docs', id); if (!d) return home();
   const m = new Map; for (const p of d.pages) m.set(p.id, await S.get('ink', p.id) || { id: p.id, doc: id, s: [], u: 0 });
-  doc = d; inks = m; S.track(d, m); undoS = []; redoS = []; sel = cur = null; stopSharp(); low.clear(); sharp.clear(); F.forget();
+  doc = d; inks = m; S.track(d, m); undoS = []; redoS = []; sel = cur = null; stopSharp(); low.clear(); sharp.clear(); F.forget(); forgetPics();
   $('home').hidden = true; $('edit').hidden = false; $('title').textContent = d.name; $('panel').hidden = true;
   layout(); size(); view ? V = view : fit(0); bar(); redraw(); settle(); showCloud(); S.pullInk(d);
 }
 async function close() {
   if (!doc) return; const d = doc;
   if (touched) try { const c = await thumb(d.pages[0], 200); if (c) { d.thumb = c.toDataURL('image/jpeg', .7); await S.saveDoc(d); } } catch (e) { console.warn(e); }
-  touched = false; doc = null; S.track({ id: '' }, new Map); stopSharp(); low.clear(); sharp.clear(); F.forget(); S.flush(); home();
+  await dropPics(d).catch(console.warn); touched = false; doc = null; S.track({ id: '' }, new Map); stopSharp(); low.clear(); sharp.clear(); F.forget(); forgetPics(); S.flush(); home();
 }
 $('back').onclick = () => close().catch(oops);
 $('title').onclick = async () => { if (await rename(doc)) $('title').textContent = doc.name; };
@@ -173,6 +173,7 @@ function compose() {
     bx.fillStyle = '#fff'; bx.fillRect(X, Y, W, H);
     if (c.bg) bx.drawImage(c.bg, X, Y, W, H);
     if (h?.bg) bx.drawImage(h.bg.c, X + h.bg.x * k, Y + h.bg.y * k, h.bg.w * k, h.bg.h * k);
+    drawPics(p, X, Y, W, H, k);
     bx.globalCompositeOperation = 'multiply';
     if (h?.ink) {
       const q = h.ink; bx.save(); bx.beginPath(); bx.rect(X, Y, W, H); bx.rect(X + q.x * k, Y + q.y * k, q.w * k, q.h * k); bx.clip('evenodd'); bx.drawImage(c.ink, X, Y, W, H); bx.restore();
@@ -180,8 +181,28 @@ function compose() {
     } else bx.drawImage(c.ink, X, Y, W, H);
     bx.globalCompositeOperation = 'source-over';
   }
-  gaps(); const i = here(); $('count').textContent = `${i + 1} / ${L.length}`; showZoom();
+  trimPics(); gaps(); const i = here(); $('count').textContent = `${i + 1} / ${L.length}`; showZoom();
   if (i !== nowPage) { nowPage = i; document.querySelectorAll('.th .go').forEach((b, j) => b.classList.toggle('now', j === i)); }
+}
+/* 풀이에 붙인 그림: 필기 층 아래에 매번 바로 그린다 */
+let picBusy = new Set; const isPic = s => s.t === 'pic', noPic = s => !isPic(s);
+function forgetPics() { for (const b of K.pics.values()) b?.close(); K.pics.clear(); picBusy = new Set; }
+const picsNow = p => (cur?.rest && cur.id === p.id ? cur.rest : inkList(p.id)).filter(isPic);
+function drawPics(p, X, Y, W, H, k) {
+  const list = picsNow(p); for (const s of inkList(p.id)) if (isPic(s)) needPic(s.f); if (!list.length) return;
+  bx.save(); bx.beginPath(); bx.rect(X, Y, W, H); bx.clip(); bx.setTransform(k, 0, 0, k, X, Y); for (const s of list) K.draw(bx, s); bx.restore();
+}
+function needPic(f) {
+  if (K.pics.has(f) || picBusy.has(f)) return; const busy = picBusy; busy.add(f);
+  F.picture(doc, f).then(b => { if (busy !== picBusy) return b.close(); busy.delete(f); K.pics.set(f, b); redraw(); drawLive(); }, e => { if (busy === picBusy) oops(e); }); // 못 연 그림은 다시 열 때까지 회색 칸으로 둔다
+}
+function trimPics() { // 안 보이는 쪽의 그림은 메모리에서 내린다
+  if (K.pics.size <= 12) return; const keep = new Set(vis().flatMap(o => inkList(o.p.id).filter(isPic).map(s => s.f)));
+  for (const [f, b] of K.pics) if (K.pics.size > 12 && !keep.has(f)) { K.pics.delete(f); b.close(); }
+}
+async function dropPics(d) { // 지운 그림의 파일 정리. 실행취소 기록이 사라지는 노트 닫을 때만, 다른 기기와 나누지 않는 앱에서만
+  if (!APP) return; const used = new Set(d.pages.flatMap(p => inkList(p.id).filter(isPic).map(s => s.f))), old = Object.keys(d.files).filter(f => d.files[f].pic && !used.has(f)); if (!old.length) return;
+  for (const f of old) delete d.files[f]; await S.saveDoc(d); for (const f of old) await S.del('files', f);
 }
 /* 확대 비율: 쪽 너비가 화면에 꼭 맞을 때가 100% */
 let zoomNow = '', zoomDoc = null, zoomT = 0;
@@ -262,7 +283,7 @@ $('undo').onclick = undo; $('redo').onclick = redo;
 function goPage(i) { V.y = 12 - L[i].y * V.s; clamp(); redraw(); settle(); drawLive(); }
 
 /* ---------- 도구 막대 ---------- */
-const TOOLS = [['pen', '펜'], ['lead', '연필'], ['pencil', '색연필'], ['hl', '형광펜'], ['erase', '지우개'], ['sel', '영역 선택'], ['line', '직선 자'], ['ell', '원'], ['axes', '좌표축'], ['para', '포물선'], ['poly', '삼차·사차 그래프'], ['fn', '지수·로그·삼각함수 그래프']], SHAPE = new Set(['line', 'ell', 'axes', 'para', 'poly', 'fn']);
+const TOOLS = [['pen', '펜'], ['lead', '연필'], ['pencil', '색연필'], ['hl', '형광펜'], ['erase', '지우개'], ['sel', '영역 선택'], ['cap', '그림 복사'], ['line', '직선 자'], ['ell', '원'], ['axes', '좌표축'], ['para', '포물선'], ['poly', '삼차·사차 그래프'], ['fn', '지수·로그·삼각함수 그래프']], SHAPE = new Set(['line', 'ell', 'axes', 'para', 'poly', 'fn']);
 $('tools').append(...TOOLS.map(([k, t]) => el('button', { id: 't-' + k, 'aria-label': t, title: t, onclick: () => { cfg.tool = k; sel = null; bar(); drawLive(); } }, icon(k))));
 const selIcon = () => $('t-sel').replaceChildren(icon(cfg.box ? 'box' : 'sel')); selIcon();
 function bar() { saveCfg(); for (const [k] of TOOLS) $('t-' + k).setAttribute('aria-pressed', cfg.tool === k); live.classList.toggle('hl', cfg.tool === 'hl'); hist(); options(); }
@@ -299,7 +320,7 @@ function options() {
   if (t === 'lead') { pens(cfg.lead, LEAD); o.push(hr()); o.push(calm(), el('span', { className: 'tip', textContent: '살살 쓰면 연하게, 꾹 누르면 진하게 써져요' })); }
   if (t === 'pencil') { pens(cfg.pencil, CP); o.push(hr()); o.push(calm(), el('span', { className: 'tip', textContent: '꾹 누르면 진하게 칠해져요' })); }
   if (t === 'hl') { pens(cfg.hl, HLC); o.push(hr(), calm()); }
-  if (t === 'erase') { o.push(btn('닿은 부분만', cfg.erase.mode === 'part', () => cfg.erase.mode = 'part'), btn('획 전체', cfg.erase.mode === 'all', () => cfg.erase.mode = 'all'), hr()); [5, 10, 22].forEach((r, i) => { const b = btn('', cfg.erase.r === r, () => cfg.erase.r = r, 'wd', { 'aria-label': ['작게', '보통', '크게'][i] }); b.style.setProperty('--h', [4, 9, 16][i] + 'px'); o.push(b); }); o.push(hr(), btn('이 쪽 필기 모두 지우기', false, () => { const p = L[here()].p; if (inkList(p.id).length) { edit(p.id, []); toast('지웠어요. 실행취소로 되돌릴 수 있어요.'); } }, 'danger')); }
+  if (t === 'erase') { o.push(btn('닿은 부분만', cfg.erase.mode === 'part', () => cfg.erase.mode = 'part'), btn('획 전체', cfg.erase.mode === 'all', () => cfg.erase.mode = 'all'), hr()); [5, 10, 22].forEach((r, i) => { const b = btn('', cfg.erase.r === r, () => cfg.erase.r = r, 'wd', { 'aria-label': ['작게', '보통', '크게'][i] }); b.style.setProperty('--h', [4, 9, 16][i] + 'px'); o.push(b); }); o.push(hr(), btn('이 쪽 필기 모두 지우기', false, () => { const p = L[here()].p; const pics = inkList(p.id).filter(isPic); if (inkList(p.id).length > pics.length) { edit(p.id, pics); toast('지웠어요. 실행취소로 되돌릴 수 있어요.'); } }, 'danger')); }
   if (t === 'poly') { for (const [k, n, tip] of POLY) o.push(btn(n, cfg.poly === k, () => { cfg.poly = k; sel = null; toast(tip, 4000); })); o.push(hr(), btn('식으로 그리기', false, () => equation().catch(oops)), hr()); }
   if (t === 'fn') {
     for (const [k, n, tip] of FNS) o.push(btn(n, cfg.fn === k, () => { cfg.fn = k; sel = null; toast(tip, 4000); })); o.push(hr());
@@ -314,7 +335,12 @@ function options() {
     if (t === 'para' || t === 'axes') o.push(hr(), btn('식으로 그리기', false, () => equation().catch(oops)));
   }
   if (t === 'sel') { [['sel', '자유롭게'], ['box', '박스']].forEach(([ic, n], i) => { const b = btn('', !!cfg.box === !!i, () => { cfg.box = i; selIcon(); }, 'mode', { 'aria-label': n + ' 선택' }); b.append(icon(ic), n); o.push(b); }); o.push(hr()); }
-  if (sel && t === 'sel') o.push(btn('가늘게', false, () => thick(1 / 1.2)), btn('굵게', false, () => thick(1.2)), btn('색 바꾸기', false, () => { const s = selList()[0]; palette(s.c, s, s.t === 'hl' ? 'hl' : ['pen', 'lead', 'pencil', 'lead'][s.n || 0]).then(c => { if (c && sel) { swap(s => ({ ...s, c })); drawLive(); options(); } }).catch(oops); }), ...(selList().some(canDash) ? [btn(selList().some(s => canDash(s) && s.d !== 1) ? '점선으로' : '실선으로', false, dashSel)] : []));
+  if (t === 'cap') {
+    o.push(btn('필기도 함께', cfg.capInk, () => { cfg.capInk = !cfg.capInk; toast(cfg.capInk ? '원본 위에 쓴 필기도 그림에 함께 담아요' : '필기는 빼고 원본 그림만 담아요'); }), hr(), btn('사진 넣기', false, () => pick(photo, 'image/*')));
+    if (clip) o.push(btn('복사한 그림 붙이기', false, () => { toast(''); stick(here(), clip).then(ok => ok && toast(PICTIP, 4500)).catch(oops); }));
+    o.push(el('span', { className: 'tip', textContent: '원본의 그림을 네모로 둘러싸면 풀이 페이지에 붙어요' }));
+  }
+  if (sel && t === 'sel' && selList().some(noPic)) o.push(btn('가늘게', false, () => thick(1 / 1.2)), btn('굵게', false, () => thick(1.2)), btn('색 바꾸기', false, () => { const s = selList().find(noPic); palette(s.c, s, s.t === 'hl' ? 'hl' : ['pen', 'lead', 'pencil', 'lead'][s.n || 0]).then(c => { if (c && sel) { swap(s => isPic(s) ? s : { ...s, c }); drawLive(); options(); } }).catch(oops); }), ...(selList().some(canDash) ? [btn(selList().some(s => canDash(s) && s.d !== 1) ? '점선으로' : '실선으로', false, dashSel)] : []));
   if (sel) o.push(...(o.length ? [hr()] : []), btn('복제', false, copySel), btn('삭제', false, delSel, 'danger'));
   else if (t === 'sel') o.push(el('span', { className: 'tip', textContent: cfg.box ? '조금만 걸치게 끌거나 콕 찍어서 고른 다음, 끌어서 옮기세요' : '둘러싸거나 콕 찍어서 고른 다음, 끌어서 옮기세요' }));
   $('opts').replaceChildren(...o);
@@ -322,7 +348,7 @@ function options() {
 const FNS = [['exp', '지수', '점근선 위(원점)에서 그래프가 지날 점까지 끌어 보세요'], ['log', '로그', '점근선 위(원점)에서 그래프가 지날 점까지 끌어 보세요'], ['sin', '사인', '가운데 선에서 가장 높은(낮은) 점까지 끌어 보세요'], ['cos', '코사인', '가장 높은 점에서 가장 낮은 점까지 끌어 보세요'], ['tan', '탄젠트', '0이 되는 점에서 지나는 점까지 끌어 보세요. 한 주기의 1/4만큼이에요']];
 const POLY = [['c2', '삼차', '한 극점에서 다음 극점까지 끌어 보세요'], ['c0', '삼차(극값 없음)', '변곡점에서 지나는 점까지 끌어 보세요'], ['q3', '사차', '가운데 극점에서 오른쪽 극점까지 끌어 보세요'], ['q1', '사차(극값 1개)', '변곡점에서 극점까지 끌어 보세요']];
 function swap(f) { const id = sel.id; edit(id, inkList(id).map(s => sel.ids.has(s.id) ? f(s) : s)); }
-const canDash = s => s.t !== 'hl' && s.t !== 'axes' && s.d !== 2;
+const canDash = s => s.t !== 'hl' && s.t !== 'axes' && s.t !== 'pic' && s.d !== 2;
 function dashSel() { const on = selList().some(s => canDash(s) && s.d !== 1); swap(s => { if (!canDash(s)) return s; const st = s.t === 'pen' ? cfg[['pen', 'lead', 'pencil', 'lead'][s.n || 0]] : cfg.shape; return on ? { ...s, d: 1, dl: st.dl, dg: st.dg } : { ...s, d: 0 }; }); }
 /* 색상표: 세로줄이 같은 색 계열, 가로줄이 밝기 */
 const PAL = ('000000 26282c 3f4347 5a5e63 767b80 92979b adb1b5 c8cccf e3e5e7 ffffff ' + 'e5322d f07f13 f2c200 5cb338 13a89e 2ba3e0 2f5fd0 7b4bc4 dd3f8f 8b5a35 ' + '8f1a1a a34f00 8a6d00 2c6b2f 0b625c 12587f 1d3577 472a80 87205a 4f3220 ' + 'f4a3a0 f8c48a f9e38a b6dd9c 98d9d3 a4d8f3 a8bdf0 c9b0ea f3aecd cfb196').split(' ').map(c => '#' + c);
@@ -360,7 +386,7 @@ async function dashes() { // 점선 한 칸의 길이와 칸 사이 간격
   const done = ask('점선 모양', [c, el('div', { className: 'dash' }, ...ps), a.row, b.row], [['취소', 'x'], ['적용', 'ok', 'go']]); show();
   if (await done !== 'ok') [st.dl, st.dg] = was; else if (sel && SHAPE.has(cfg.tool)) swap(s => ({ ...s, dl: st.dl, dg: st.dg })); saveCfg(); drawLive(); options();
 }
-function thick(k) { swap(s => ({ ...s, w: +Math.max(.2, Math.min(60, s.w * k)).toFixed(3) })); }
+function thick(k) { swap(s => isPic(s) ? s : ({ ...s, w: +Math.max(.2, Math.min(60, s.w * k)).toFixed(3) })); }
 function delSel() { if (!sel) return; const { id, ids } = sel; sel = null; edit(id, inkList(id).filter(s => !ids.has(s.id))); drawLive(); options(); }
 function copySel() { const c = selList().map(s => ({ ...K.move(s, 16, 16), id: uid() })); edit(sel.id, [...inkList(sel.id), ...c]); sel = { id: sel.id, ids: new Set(c.map(s => s.id)) }; }
 let lastEq = 'x^3-3x+1', lastFn = {}; const EQ = { exp: '2^x', log: 'log₂(x)', sin: 'sin(x)', cos: 'cos(x)', tan: 'tan(x)' };
@@ -400,6 +426,7 @@ function begin(e, erase) {
   const o = at(toDoc(e)); if (!o) { if (sel) { sel = null; options(); drawLive(); } return false; }
   const [x, y] = inPage(e, o), id = o.p.id, t = erase ? 'erase' : NIB[cfg.tool] ? 'pen' : cfg.tool, kind = NIB[cfg.tool] || 0; if (setT) stopSharp(); cur = { t, o, id, pid: e.pointerId, x, y };
   if (t === 'pen' || t === 'hl') { const pr = press(e); Object.assign(cur, { st: kind ? cfg[cfg.tool] : cfg[t], n: kind, p: [x, y, pr], pr, hx: e.clientX, hy: e.clientY }); arm(); }
+  else if (t === 'cap') cur.p = [[x, y]];
   else if (t === 'erase') { cur.before = inkList(id); rub(x, y); }
   else {
     const list = selList(), one = sel?.id === id && list.length === 1 && list[0], h = one && K.handles(one).filter(h => t !== 'sel' && one.t !== t ? false : h[0] !== 'c').find(h => Math.hypot(h[1] - x, h[2] - y) < HIT() * 1.3);
@@ -426,8 +453,8 @@ function moveTo(e) {
   } else {
     let [x, y] = inPage(e, c.o);
     if (c.t === 'erase') { const d = Math.hypot(x - c.x, y - c.y), n = Math.max(1, Math.ceil(d / (cfg.erase.r / V.s * .5))), a = c.x, b = c.y; for (let i = 1; i <= n; i++) rub(a + (x - a) * i / n, b + (y - b) * i / n); c.x = x; c.y = y; }
-    else if (c.t === 'sel') { if (cfg.box) { const [a, b] = c.p[0]; c.p = [[a, b], [x, b], [x, y], [a, y], [a, b]]; } else c.p.push([x, y]); }
-    else if (c.t === 'move') { if (c.scale) { const b = c.scale, k = Math.max(.15, Math.min(8, ((x - b[0]) + (y - b[1])) / (b[2] - b[0] + b[3] - b[1]))); c.now = c.list.map(s => K.move(s, 0, 0, k, b[0], b[1])); } else { let dx = x - c.x, dy = y - c.y; if (Math.hypot(dx, dy) * V.s < 3 && !c.now) return; if (c.list.length === 1 && 'x' in c.list[0] && c.list[0].t !== 'axes') { const s = c.list[0], q = snap(id, s.x + dx, s.y + dy); dx = q[0] - s.x; dy = q[1] - s.y; } c.now = c.list.map(s => K.move(s, dx, dy)); } }
+    else if (c.t === 'sel' || c.t === 'cap') { if (c.t === 'cap') { x = Math.max(0, Math.min(c.o.p.w, x)); y = Math.max(0, Math.min(c.o.p.h, y)); } if (cfg.box || c.t === 'cap') { const [a, b] = c.p[0]; c.p = [[a, b], [x, b], [x, y], [a, y], [a, b]]; } else c.p.push([x, y]); }
+    else if (c.t === 'move') { if (c.scale) { const b = c.scale, k = Math.max(.15, Math.min(8, ((x - b[0]) + (y - b[1])) / (b[2] - b[0] + b[3] - b[1]))); c.now = c.list.map(s => K.move(s, 0, 0, k, b[0], b[1])); } else { let dx = x - c.x, dy = y - c.y; if (Math.hypot(dx, dy) * V.s < 3 && !c.now) return; if (c.list.length === 1 && 'x' in c.list[0] && c.list[0].t !== 'axes' && noPic(c.list[0])) { const s = c.list[0], q = snap(id, s.x + dx, s.y + dy); dx = q[0] - s.x; dy = q[1] - s.y; } c.now = c.list.map(s => K.move(s, dx, dy)); } }
     else if (c.t === 'handle') { if (c.h !== 'g') [x, y] = c.from.t === 'axes' ? [x, y] : c.from.t === 'fn' && c.h === 'P1' ? fnSnap(id, c.from.m, c.from.P[0], x, y) : snap(id, x, y); c.now = K.drag(c.from, c.h, x, y); }
     else c.shape = shapeTo(c, ...(c.t === 'fn' ? fnSnap(id, cfg.fn, [c.x, c.y], x, y) : snap(id, x, y)));
   }
@@ -456,18 +483,20 @@ function end(cancel) {
     if (!s && cfg.auto && c.t === 'pen') { const q = K.recognise(c.p, c.st, false), b = q && K.bbox(q); if (q && Math.hypot(b[2] - b[0], b[3] - b[1]) > 60) s = q; }
     add(id, raw); if (s) edit(id, [...inkList(id).slice(0, -1), s]); // 실행취소하면 손으로 그린 획으로 돌아간다
   } else if (c.t === 'erase') { const after = inkList(id); if (after !== c.before) { log({ id, before: c.before, after }); store(id); } hover = null; }
+  else if (c.t === 'cap') { const q = c.p[2]; if (!cancel && q) { const [a, b] = c.p[0], r = [Math.max(0, Math.min(a, q[0])), Math.max(0, Math.min(b, q[1])), Math.min(c.o.p.w, Math.max(a, q[0])), Math.min(c.o.p.h, Math.max(b, q[1]))]; if (Math.min(r[2] - r[0], r[3] - r[1]) * V.s > 14) capture(c.o.p, r).catch(oops); } }
   else if (c.t === 'sel') {
     const p = c.p, first = p[0], list = inkList(id), far = p.some(q => Math.hypot(q[0] - first[0], q[1] - first[1]) * V.s > 8); let ids;
-    if (!far) { const s = list.findLast(s => K.hit(s, ...first, HIT() * .7)); ids = s ? [s.id] : []; }
-    else if (cfg.box) { const b = [0, 1].map(k => p.map(q => q[k])), q = [Math.min(...b[0]), Math.min(...b[1]), Math.max(...b[0]), Math.max(...b[1])]; ids = list.filter(s => K.touch(s, q)).map(s => s.id); } // 박스는 일부만 닿아도 고른다
-    else ids = list.filter(s => { const q = samples(s); return q.filter(z => inside(p, z)).length > q.length * .6; }).map(s => s.id);
+    if (!far) { const on = s => K.hit(s, ...first, HIT() * .7), s = list.findLast(s => noPic(s) && on(s)) || list.findLast(s => isPic(s) && on(s)); ids = s ? [s.id] : []; }
+    else if (cfg.box) { const b = [0, 1].map(k => p.map(q => q[k])), q = [Math.min(...b[0]), Math.min(...b[1]), Math.max(...b[0]), Math.max(...b[1])]; ids = list.filter(s => isPic(s) ? most(p, s) : K.touch(s, q)).map(s => s.id); } // 박스는 일부만 닿아도 고른다. 그림은 위의 필기만 고를 수 있게 대부분 감싸야 고른다
+    else ids = list.filter(s => most(p, s)).map(s => s.id);
     sel = ids.length ? { id, ids: new Set(ids) } : null;
   } else if (c.t === 'move' || c.t === 'handle') {
     const now = c.now && [c.now].flat(), m = new Map(now?.map(s => [s.id, s])); if (now && c.now !== c.from && !cancel) edit(id, inkList(id).map(s => m.get(s.id) || s)); else inkChanged(id);
   } else if (c.shape && !cancel) { add(id, c.shape); sel = { id, ids: new Set([c.shape.id]) }; }
   compose(); drawLive(); options(); settle();
 }
-const samples = s => s.p ? s.p.reduce((o, v, i) => (i % 3 || o.push([v, s.p[i + 1]]), o), []) : K.parts(s).runs.flatMap(r => r.ops.map(o => o.slice(-2)));
+const most = (p, s) => { const q = samples(s); return q.filter(z => inside(p, z)).length > q.length * .6; };
+const samples = s => isPic(s) ? Array.from({ length: 64 }, (_, i) => [s.x + s.W * (i % 8 + .5) / 8, s.y + s.H * ((i >> 3) + .5) / 8]) : s.p ? s.p.reduce((o, v, i) => (i % 3 || o.push([v, s.p[i + 1]]), o), []) : K.parts(s).runs.flatMap(r => r.ops.map(o => o.slice(-2)));
 const inside = (p, [x, y]) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[i], [c, d] = p[j]; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) r = !r; } return r; };
 
 const sigma = () => STEADY[cfg.steady][1] / V.s; // 화면에서 같은 세기로 느껴지게
@@ -486,7 +515,7 @@ function drawLive() {
     const now = cur?.now ? [cur.now].flat() : sel?.id === o.p.id ? selList() : []; if (cur?.t === 'move' || cur?.t === 'handle') now.forEach(s => K.draw(lx, s));
     lx.restore(); T(o); lx.lineWidth = 1.2 / V.s; lx.strokeStyle = red;
     const g = cur?.shape || (cur?.t === 'handle' && cur.now); if (g?.t === 'fn') { const ax = axAt(cur.id, ...g.P[0]), q = g.P.at(-1); if (ax) tag(K.fnNote(g, ax.g), ...q); lx.lineWidth = 1.2 / V.s; }
-    if (cur?.t === 'sel') { lx.setLineDash([5 / V.s, 4 / V.s]); lx.beginPath(); cur.p.forEach((q, i) => i ? lx.lineTo(...q) : lx.moveTo(...q)); if (cfg.box) { lx.fillStyle = '#d1202b14'; lx.fill(); } lx.stroke(); lx.setLineDash([]); }
+    if (cur?.t === 'sel' || cur?.t === 'cap') { lx.setLineDash([5 / V.s, 4 / V.s]); lx.beginPath(); cur.p.forEach((q, i) => i ? lx.lineTo(...q) : lx.moveTo(...q)); if (cfg.box || cur.t === 'cap') { lx.fillStyle = '#d1202b14'; lx.fill(); } lx.stroke(); lx.setLineDash([]); }
     else if (now.length) {
       const one = now.length === 1 && now[0], hs = one ? K.handles(one) : [], b = K.boxOf(now);
       if (cfg.tool === 'sel') { lx.setLineDash([5 / V.s, 4 / V.s]); lx.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); lx.setLineDash([]); if (!hs.length || one) knob(b[2], b[3], true); }
@@ -550,6 +579,33 @@ addEventListener('keydown', e => {
   if (m && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); } else if (m && k === 'y') { e.preventDefault(); redo(); } else if ((k === 'delete' || k === 'backspace') && sel) { e.preventDefault(); delSel(); }
 });
 
+/* ---------- 그림 복사: 원본에서 네모로 떠서 풀이 페이지에 붙이기 ---------- */
+let clip = null; // 마지막으로 뜬 그림 { blob, name, W, H }. 다른 노트에도 붙일 수 있다
+const PICTIP = '풀이 페이지에 붙였어요. 끌어서 옮기고 모서리로 크기를 바꿔요. 펜을 고르면 그 위에 쓸 수 있어요.';
+const toBlob = (c, t, q) => new Promise((r, j) => c.toBlob(b => b ? r(b) : j(Error('그림을 만들지 못했어요')), t, q));
+async function withPics(d, list, x) { // 화면에 없는 쪽의 그림까지 파일에서 읽어 그린다
+  for (const s of list.filter(isPic)) { const b = await F.picture(d, s.f).catch(e => console.warn(e)); if (b) { x.imageSmoothingQuality = 'high'; x.drawImage(b, s.x, s.y, s.W, s.H); b.close(); } }
+}
+async function capture(p, [x0, y0, x1, y1]) {
+  const d = doc, w = x1 - x0, h = y1 - y0, S0 = Math.min(4, Math.sqrt(3e6 / (w * h))), list = inkList(p.id); toast('그림을 복사하는 중…', 0);
+  const c = await F.backdrop(d, p, S0, x0, y0, w, h), x = c.getContext('2d'); x.setTransform(S0, 0, 0, S0, -x0 * S0, -y0 * S0); await withPics(d, list, x);
+  if (cfg.capInk) { const n = el('canvas', { width: c.width, height: c.height }); paint(n, S0, x0, y0, list); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'multiply'; x.drawImage(n, 0, 0); }
+  let blob = await toBlob(c, 'image/png'); if (blob.size > 5e5) { const j = await toBlob(c, 'image/jpeg', .92); if (j.size < blob.size) blob = j; } // 사진·스캔본은 JPG가 훨씬 작다
+  clip = { blob, name: '복사한 그림', W: w, H: h }; if (doc !== d) return toast(''); const i = doc.pages.findIndex(q => q.id === p.id); if (i >= 0 && await stick(i, clip)) toast(PICTIP, 4500);
+}
+async function stick(i, g, have) { // i쪽의 풀이 페이지(바로 뒤의 빈 쪽들) 가운데 자리가 남은 곳에 붙인다. 없으면 새로 끼운다
+  const d = doc, f = have || uid(); if (!have) await S.put('files', { id: f, blob: g.blob }); S.persist(); if (doc !== d) return; d.files[f] = { type: g.blob.type, name: g.name, pic: 1 };
+  const m = 28, room = p => { const k = Math.min(1, (p.w - 2 * m) / g.W, (p.h - 2 * m) / g.H), b = K.boxOf(inkList(p.id)), y = b ? Math.max(m, b[3] + 16) : m; return { t: 'pic', f, x: m, y, W: g.W * k, H: g.H * k, w: 0 }; };
+  let j = d.pages[i].k === 'blank' ? i : i + 1, s = null; for (; d.pages[j]?.k === 'blank'; j++) { const q = room(d.pages[j]); if (q.y + q.H <= d.pages[j].h - m + 1) { s = q; break; } }
+  if (!s) { const o = d.pages[i], n = blank(o.w, o.h, d.pages[j - 1].k === 'blank' ? d.pages[j - 1].paper : 'grid'); setPages(d.pages.toSpliced(j, 0, n)); s = room(n); } else S.saveDoc(d).catch(oops);
+  const id = d.pages[j].id; s.id = uid(); edit(id, [...inkList(id), s]); cfg.tool = 'sel'; sel = { id, ids: new Set([s.id]) }; vel = null;
+  V.y = Math.min(12 - L[j].y * V.s, vh * .2 - (L[j].y + s.y) * V.s); if (s.y * V.s + s.H * V.s < vh * .8) V.y = 12 - L[j].y * V.s; clamp(); bar(); redraw(); drawLive(); settle(); return true;
+}
+async function photo(r, fs) { // 카메라로 찍거나 고른 사진을 풀이 페이지에
+  if (r.pages.some(p => p.k !== 'img')) throw Error('사진이나 이미지 파일을 골라 주세요.');
+  for (const [n, p] of r.pages.entries()) { const [, , w, h] = p.box, k = Math.min(1, 360 / Math.max(w, h)); await stick(here(), { blob: r.files[n].blob, name: fs[n].name, W: w * k, H: h * k }, r.files[n].id); } return PICTIP;
+}
+
 /* ---------- 쪽 넣기·목록 ---------- */
 function insertBlank(i) { const p = doc.pages[i]; setPages(doc.pages.toSpliced(i + 1, 0, blank(p.w, p.h))); goPage(i + 1); toast('풀이 페이지를 넣었어요'); }
 $('insert').onclick = async () => {
@@ -561,7 +617,7 @@ $('insert').onclick = async () => {
 };
 async function thumb(p, w) {
   const k = w / p.w, d = doc, c = low.get(p.id)?.bg || await F.backdrop(d, p, Math.max(k, .5)), o = el('canvas', { width: w, height: Math.round(p.h * k) }), x = o.getContext('2d');
-  x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, o.width, o.height); const n = el('canvas', { width: o.width, height: o.height }); paint(n, k, 0, 0, inkList(p.id)); x.globalCompositeOperation = 'multiply'; x.drawImage(n, 0, 0); return o;
+  x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, o.width, o.height); x.setTransform(k, 0, 0, k, 0, 0); await withPics(d, inkList(p.id), x); x.setTransform(1, 0, 0, 1, 0, 0); const n = el('canvas', { width: o.width, height: o.height }); paint(n, k, 0, 0, inkList(p.id)); x.globalCompositeOperation = 'multiply'; x.drawImage(n, 0, 0); return o;
 }
 let io;
 function panel() {
