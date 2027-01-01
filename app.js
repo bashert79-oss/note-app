@@ -302,7 +302,7 @@ function options() {
   if (t === 'sel') { [['sel', '자유롭게'], ['box', '박스']].forEach(([ic, n], i) => { const b = btn('', !!cfg.box === !!i, () => { cfg.box = i; selIcon(); }, 'mode', { 'aria-label': n + ' 선택' }); b.append(icon(ic), n); o.push(b); }); o.push(hr()); }
   if (sel && t === 'sel') o.push(btn('가늘게', false, () => thick(1 / 1.2)), btn('굵게', false, () => thick(1.2)), btn('색 바꾸기', false, () => { const s = selList()[0]; palette(s.c, s, s.t === 'hl' ? 'hl' : ['pen', 'lead', 'pencil', 'lead'][s.n || 0]).then(c => { if (c && sel) { swap(s => ({ ...s, c })); drawLive(); options(); } }).catch(oops); }), ...(selList().some(canDash) ? [btn(selList().some(s => canDash(s) && s.d !== 1) ? '점선으로' : '실선으로', false, dashSel)] : []));
   if (sel) o.push(...(o.length ? [hr()] : []), btn('복제', false, copySel), btn('삭제', false, delSel, 'danger'));
-  else if (t === 'sel') o.push(el('span', { className: 'tip', textContent: cfg.box ? '조금만 걸치게 끌거나 콕 찍어서 고른 다음, 끌어서 옮기세요' : '둘러싸거나 콕 찍어서 고른 다음, 끌어서 옮기세요' }));
+  else if (t === 'sel') o.push(el('span', { className: 'tip', textContent: cfg.box ? '모서리에서 모서리로 끌거나 콕 찍어서 고른 다음, 끌어서 옮기세요' : '둘러싸거나 콕 찍어서 고른 다음, 끌어서 옮기세요' }));
   $('opts').replaceChildren(...o);
 }
 const FNS = [['exp', '지수', '점근선 위(원점)에서 그래프가 지날 점까지 끌어 보세요'], ['log', '로그', '점근선 위(원점)에서 그래프가 지날 점까지 끌어 보세요'], ['sin', '사인', '가운데 선에서 가장 높은(낮은) 점까지 끌어 보세요'], ['cos', '코사인', '가장 높은 점에서 가장 낮은 점까지 끌어 보세요'], ['tan', '탄젠트', '0이 되는 점에서 지나는 점까지 끌어 보세요. 한 주기의 1/4만큼이에요']];
@@ -445,7 +445,6 @@ function end(cancel) {
   else if (c.t === 'sel') {
     const p = c.p, first = p[0], list = inkList(id), far = p.some(q => Math.hypot(q[0] - first[0], q[1] - first[1]) * V.s > 8); let ids;
     if (!far) { const s = list.findLast(s => K.hit(s, ...first, HIT() * .7)); ids = s ? [s.id] : []; }
-    else if (cfg.box) { const b = [0, 1].map(k => p.map(q => q[k])), q = [Math.min(...b[0]), Math.min(...b[1]), Math.max(...b[0]), Math.max(...b[1])]; ids = list.filter(s => K.touch(s, q)).map(s => s.id); } // 박스는 일부만 닿아도 고른다
     else ids = list.filter(s => { const q = samples(s); return q.filter(z => inside(p, z)).length > q.length * .6; }).map(s => s.id);
     sel = ids.length ? { id, ids: new Set(ids) } : null;
   } else if (c.t === 'move' || c.t === 'handle') {

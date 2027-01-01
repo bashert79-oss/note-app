@@ -174,12 +174,6 @@ export function hit(s, x, y, r) {
   const R = r + s.w / 2;
   return flat(s).some(l => l.length === 1 ? dist(x, y, l[0][0], l[0][1]) <= R : l.some((p, i) => i && segD(x, y, l[i - 1], p) <= R));
 }
-/* 상자 [왼, 위, 오른, 아래]에 선이 조금이라도 닿는지 */
-export function touch(s, q) {
-  if (!meet(bbox(s), q)) return false; const m = s.w / 2, lo = [q[0] - m, q[1] - m], hi = [q[2] + m, q[3] + m];
-  const cross = (a, b) => { let t0 = 0, t1 = 1; for (const k of [0, 1]) { const d = b[k] - a[k]; if (!d) { if (a[k] < lo[k] || a[k] > hi[k]) return false; continue; } const u = (lo[k] - a[k]) / d, v = (hi[k] - a[k]) / d; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v)); } return t0 <= t1; };
-  return flat(s).some(l => l.length === 1 ? cross(l[0], l[0]) : l.some((p, i) => i && cross(l[i - 1], p)));
-}
 /* 부분 지우개: 원 안에 든 부분만 덜어 낸다. 도형은 통째로 지운다. */
 export function eraseAt(list, x, y, r, whole) {
   let out = null;
