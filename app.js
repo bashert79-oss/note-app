@@ -70,12 +70,14 @@ const today = () => { const d = new Date; return `${d.getMonth() + 1}월 ${d.get
 let picking = null;
 $('pick').oncancel = () => { picking = null; };
 function pick(f) { picking = f; $('pick').value = ''; $('pick').click(); }
-$('pick').onchange = async () => {
-  const fs = [...$('pick').files]; if (!fs.length) return; toast('불러오는 중…', 0);
+async function bring(fs) {
+  toast('불러오는 중…', 0);
   try { const r = await F.take(fs, uid); for (const f of r.files) await S.put('files', { id: f.id, blob: f.blob }); await picking(r, fs); toast(`${r.pages.length}쪽을 불러왔어요`); S.persist(); } catch (e) { oops(e); } picking = null;
-};
+}
+$('pick').onchange = () => { const fs = [...$('pick').files]; if (fs.length) return bring(fs); };
 const addFiles = (d, r) => { for (const f of r.files) d.files[f.id] = { type: f.type, name: f.name }; };
-$('newFile').onclick = () => pick(async (r, fs) => { const d = newDoc(fs[0].name.replace(/\.\w+$/, ''), r.pages); addFiles(d, r); await S.saveDoc(d); await open(d.id); });
+const fileNote = async (r, fs) => { const d = newDoc(fs[0].name.replace(/\.\w+$/, ''), r.pages); addFiles(d, r); await S.saveDoc(d); await open(d.id); };
+$('newFile').onclick = () => pick(fileNote);
 $('newBlank').onclick = async () => { try { const d = newDoc(today(), [blank()]); await S.saveDoc(d); S.persist(); await open(d.id); } catch (e) { oops(e); } };
 
 /* ---------- 백업 ---------- */
@@ -107,6 +109,18 @@ if (APP) {
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { reg?.update().catch(() => {}); renew(); } });
     try { if (sessionStorage.getItem('new')) { sessionStorage.removeItem('new'); toast('새 버전으로 바뀌었어요'); } } catch {}
   }
+}
+
+/* ---------- 다른 앱에서 공유받기 ---------- */
+async function shared() { // 서비스 워커(pwa/sw.js)가 받아 둔 파일을 새 노트로 연다
+  if (!APP || !globalThis.caches) return;
+  const q = new URLSearchParams(location.search).get('share'); if (q) history.replaceState(null, '', './');
+  if (q === 'none' || q === 'fail') return toast(q === 'none' ? '공유받은 파일이 없어요. PDF나 이미지를 공유해 주세요.' : '공유받은 파일을 저장하지 못했어요. 기기의 남은 공간을 확인하고 다시 해 주세요.', 5000);
+  const c = await caches.open('share-pilgi'), keys = await c.keys(); if (!keys.length) return;
+  const sets = new Map; // 한 번에 공유한 파일끼리 한 노트로
+  for (const k of keys) { const r = await c.match(k), id = k.url.split('/').at(-2); if (!r) continue; sets.set(id, [...sets.get(id) || [], new File([await r.arrayBuffer()], decodeURIComponent(r.headers.get('x-name') || '') || '공유한 파일', { type: r.headers.get('content-type') })]); }
+  for (const k of keys) await c.delete(k); // 먼저 지운다. 열다가 앱이 꺼지는 파일이 켤 때마다 다시 열리지 않게
+  for (const fs of sets.values()) { picking = fileNote; await bring(fs); }
 }
 
 /* ---------- 노트 열기·닫기 ---------- */
@@ -607,4 +621,5 @@ $('more').onclick = async () => {
 
 /* ---------- 시작 ---------- */
 makeLive(); lockUi(); const hot = globalThis.claude?.hot; hot?.snapshot(() => { saveNow(); return doc ? { doc: doc.id, V: { ...V } } : {}; });
-const boot = d => (d?.doc ? open(d.doc, d.V) : home()).catch(oops).then(() => S.connect()); hot?.ready ? hot.ready(boot) : boot(hot?.data);
+if (APP && /[?&]share=/.test(location.search)) picking = 1; // 공유받은 파일을 여는 동안 새 버전으로 바뀌지 않게
+const boot = d => (d?.doc ? open(d.doc, d.V) : home().then(shared).finally(() => { picking = null; })).catch(oops).then(() => S.connect()); hot?.ready ? hot.ready(boot) : boot(hot?.data);
