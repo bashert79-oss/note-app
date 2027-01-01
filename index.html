@@ -30,6 +30,7 @@
       <button id="undo" aria-label="실행취소"><i data-i="undo"></i></button>
       <button id="redo" aria-label="다시 실행"><i data-i="redo"></i></button>
       <button id="insert" aria-label="풀이 페이지·파일 넣기"><i data-i="addpage"></i></button>
+      <button id="gridBtn" aria-label="전체 페이지 보기" title="전체 페이지 보기"><i data-i="grid"></i></button>
       <button id="panelBtn" aria-label="페이지 목록"><i data-i="pages"></i></button>
       <button id="export" aria-label="PDF로 내보내기"><i data-i="export"></i></button>
       <button id="more" aria-label="설정"><i data-i="more"></i></button>
@@ -43,6 +44,11 @@
 
 <input type="file" id="pick" accept="application/pdf,.pdf,image/*" multiple hidden>
 <input type="file" id="pickBack" accept=".zip,application/zip" hidden>
+<dialog id="grid" aria-labelledby="gridName">
+  <header><h2 id="gridName"></h2><button id="gridX">닫기</button>
+    <div role="group" aria-label="보여 줄 페이지"><button id="gridAll">전체</button><button id="gridInk">필기된 페이지</button></div></header>
+  <div id="cells"></div>
+</dialog>
 <dialog id="dlg"><form method="dialog"></form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="app.js"></script>
