@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id), uid = K.uid;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); for (const [k, v] of Object.entries(props)) if (k.includes('-')) e.setAttribute(k, v); e.append(...kids); return e; };
 const IC = {
   back: 'M15 5l-7 7 7 7', undo: 'M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6', redo: 'M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6',
-  addpage: 'M13 3H6v18h7M13 3l5 5v3M13 3v5h5M17 14v7M13.5 17.5h7', pages: 'M4 4h7v7H4zM4 14h7v6H4zM14 6h6M14 9h6M14 16h6M14 19h4', export: 'M12 15V3M8 7l4-4 4 4M5 12v8h14v-8', import: 'M12 3v12M8 11l4 4 4-4M5 14v6h14v-6',
+  addpage: 'M13 3H6v18h7M13 3l5 5v3M13 3v5h5M17 14v7M13.5 17.5h7', pages: 'M4 4h7v7H4zM4 14h7v6H4zM14 6h6M14 9h6M14 16h6M14 19h4', grid: 'M5.5 4h4A1.5 1.5 0 0 1 11 5.5v4A1.5 1.5 0 0 1 9.5 11h-4A1.5 1.5 0 0 1 4 9.5v-4A1.5 1.5 0 0 1 5.5 4zM14.5 4h4A1.5 1.5 0 0 1 20 5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 13 9.5v-4A1.5 1.5 0 0 1 14.5 4zM5.5 13h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 9.5 20h-4A1.5 1.5 0 0 1 4 18.5v-4A1.5 1.5 0 0 1 5.5 13zM14.5 13h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 14.5 13z', export: 'M12 15V3M8 7l4-4 4 4M5 12v8h14v-8', import: 'M12 3v12M8 11l4 4 4-4M5 14v6h14v-6',
   more: 'M5 7h14M5 12h14M5 17h14', unlock: 'M6 11h12v9H6zM9 11V7a3.500 3.500 0 0 1 6.800-1.200', lock: 'M6 11h12v9H6zM8.500 11V7.500a3.500 3.500 0 0 1 7 0V11M12 14.500v2', arrow: 'M3 12h17M14 6l6 6-6 6', dots: 'M12 5v.01M12 12v.01M12 19v.01', up: 'M6 14l6-6 6 6', down: 'M6 10l6 6 6-6', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
   lead: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4M5 15l4 4', pen: 'M12 21l-5-9 3-9h4l3 9zM12 21v-8M12 13a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z', pencil: 'M15 3l4 4-9.500 9.500L4 18l1.500-5.500zM12.500 5.500l4 4M5.500 12.500l4 4M12 21c1.500-3 3 0 4.500-1.500S19 18 20.500 19', hl: 'M8 14l-3 3v3h5l2-2M8 14l8-10 5 4-9 10zM14 20h6', erase: 'M9 19L4 14 14 4l7 7-8 8zM9 9l7 7M9 19h11', box: 'M4 8V4h4M11 4h2M16 4h4v4M20 11v2M20 16v4h-4M13 20h-2M8 20H4v-4M4 13v-2', sel: 'M12 5c5 0 8 2 8 5s-3 5-8 5-8-2-8-5 3-5 8-5zM8 14c-2 1-2 4 0 4s2 3 0 3',
   line: 'M5 19L19 5M4 20h.01M20 4h.01', ell: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 12h.01', axes: 'M12 21V3M9 6l3-3 3 3M3 13h18M18 10l3 3-3 3', para: 'M5 4c2 20 12 20 14 0', poly: 'M4 20C8-6 15 30 20 4', fn: 'M3 12c3-11 6-11 9 0s6 11 9 0', auto: 'M4 17c3-9 5 3 8-4M14 19L20 7M17 3v3M15.500 4.500h3',
@@ -532,7 +532,7 @@ stage.addEventListener('wheel', e => {
   clamp(); redraw(); drawLive(); settle();
 }, { passive: false });
 addEventListener('keydown', e => {
-  if (!doc || $('dlg').open) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+  if (!doc || $('dlg').open || $('grid').open) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
   if (m && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); } else if (m && k === 'y') { e.preventDefault(); redo(); } else if ((k === 'delete' || k === 'backspace') && sel) { e.preventDefault(); delSel(); }
 });
 
@@ -560,6 +560,32 @@ function panel() {
   }));
 }
 $('panelBtn').onclick = () => { $('panel').hidden = !$('panel').hidden; panel(); $('thumbs').children[here()]?.scrollIntoView({ block: 'center' }); };
+
+/* ---------- 전체 페이지 보기 ---------- */
+let gio = null, want = new Set, drawing = false; // want: 화면 가까이에 있어 그릴 칸
+async function drawCells() { // 쪽이 많아도 느려지지 않게 한 칸씩, 보이는 칸부터 그린다
+  if (drawing) return; drawing = true;
+  try {
+    while (want.size) {
+      const seen = b => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }, b = [...want].find(seen) || want.values().next().value; want.delete(b);
+      try { const c = await thumb(b.p, Math.round(190 * Math.min(devicePixelRatio || 1, 2))); if (b.isConnected && b.near) b.firstChild.replaceChildren(c); } catch (e) { console.warn(e); }
+    }
+  } finally { drawing = false; }
+}
+function gridShow(written) {
+  $('gridAll').setAttribute('aria-pressed', !written); $('gridInk').setAttribute('aria-pressed', written); gio?.disconnect(); want.clear();
+  gio = new IntersectionObserver(es => { for (const { target: b, isIntersecting: v } of es) { b.near = v; if (v) want.add(b); else { want.delete(b); b.firstChild.replaceChildren(); } } drawCells(); }, { root: $('grid'), rootMargin: '800px' }); // 멀어진 칸은 비워 메모리를 아낀다
+  const now = here(), cells = doc.pages.flatMap((p, i) => {
+    if (written && !inkList(p.id).length) return [];
+    const s = el('span', { className: 'pg' }), b = el('button', { className: 'cell', 'aria-label': `${i + 1}쪽으로 이동`, onclick: () => { const j = doc.pages.findIndex(q => q.id === p.id); $('grid').close(); if (j >= 0) goPage(j); } }, s, el('b', { textContent: i + 1 }));
+    s.style.aspectRatio = `${p.w}/${p.h}`; if (i === now) b.setAttribute('aria-current', 'page'); b.p = p; return [b];
+  });
+  $('cells').replaceChildren(...(cells.length ? cells : [el('p', { textContent: '아직 필기한 페이지가 없어요.' })])); cells.forEach(b => gio.observe(b));
+  $('grid').scrollTop = 0; $('cells').querySelector('[aria-current]')?.scrollIntoView({ block: 'center' });
+}
+$('gridBtn').onclick = () => { $('gridName').textContent = doc.name; $('grid').showModal(); gridShow(false); };
+$('gridAll').onclick = () => gridShow(false); $('gridInk').onclick = () => gridShow(true); $('gridX').onclick = () => $('grid').close();
+$('grid').onclose = () => { gio?.disconnect(); want.clear(); $('cells').replaceChildren(); };
 
 /* ---------- 내보내기 ---------- */
 let dl; const downloads = globalThis.claude?.use ? globalThis.claude.use('downloads').then(d => dl = d, () => null) : null;
