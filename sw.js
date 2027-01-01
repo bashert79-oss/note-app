@@ -1,9 +1,9 @@
 // 설치형 앱: 파일을 모두 받아 두어 인터넷 없이도 열리게 한다. build.py 가 아래 두 줄을 채운다.
-const V = 'dc2f270189fd', FILES = {
+const V = '46ad19502ce7', FILES = {
  "index.html": "d753aee5d38bbaa463b6710dac7a8d198fc01e4c99b53fa45211fccf5b591fad",
  "style.css": "20e7d1cad81e9834ea80c04d9253a9a06f92d75541b650922d27f92e92a40a35",
- "app.js": "90d332a6436a24eafa7dd8977f05344054db737658a58cc5d46669dc533f0476",
- "ink.js": "6dc93b40d28f865ef7be7393eef59468be110ed845bfd9c723656a892f89c68d",
+ "app.js": "a23931cfc27ba5c7466b0f6667c74dff3e97b6bfa8511ccd1a024d63ebfac393",
+ "ink.js": "7235dc55e688ae375fb019aa109ac222d0575bfe12ca6f5bdf493b4935462d9d",
  "store.js": "6b32d2f44acb04566a22a2a2070476ae42ef9438310395c913c34dda0a2fdb4b",
  "pdfio.js": "9d7db41ea31b87b309698fb0ce01eec38d9bcaeaa5ab31c87cb7c891689c7fee",
  "backup.js": "a6ebb7adfc60b847341ea1e7eda957e5c90387d333ccba2ba2871e3b9498fba3",
